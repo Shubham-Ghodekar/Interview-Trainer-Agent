@@ -21,4 +21,4 @@ python-docx>=1.1.0
 
 # ── Production WSGI server (optional) ────────────────────
 # Uncomment for IBM Cloud / production deployment:
-# gunicorn>=21.0.0
+gunicorn>=21.0.0
