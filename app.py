@@ -66,7 +66,7 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})   # Allow all origins for API
 IBM_API_KEY    = os.getenv("IBM_API_KEY", "")
 IBM_PROJECT_ID = os.getenv("IBM_PROJECT_ID", "")
 IBM_URL        = os.getenv("IBM_URL", "https://us-south.ml.cloud.ibm.com")
-MODEL_ID       = os.getenv("MODEL_ID", "ibm/granite-13b-chat-v2")
+MODEL_ID       = os.getenv("MODEL_ID", "ibm/granite-4-h-small")
 IAM_URL        = "https://iam.cloud.ibm.com/identity/token"
 
 DEMO_MODE = not (IBM_API_KEY and IBM_PROJECT_ID and
