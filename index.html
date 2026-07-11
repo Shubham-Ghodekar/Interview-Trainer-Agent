@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Saarthi AI – Your Intelligent AI Interview Mentor powered by IBM Granite AI. Prepare for Technical, HR, and Behavioral interviews." />
+  <meta name="keywords" content="AI Interview, IBM Granite, Interview Prep, Technical Interview, HR Interview" />
+  <meta name="author" content="Saarthi AI" />
+  <title>Saarthi AI — Your Intelligent AI Interview Mentor</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" onclick="showPage('home')">
+        <div class="logo-icon"><i class="fas fa-brain"></i></div>
+        <span class="logo-text">Saarthi <span class="logo-accent">AI</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"      class="nav-link active" data-page="home"      onclick="showPage('home')">Home</a></li>
+        <li><a href="#about"     class="nav-link"        data-page="about"     onclick="showPage('about')">About</a></li>
+        <li><a href="#features"  class="nav-link"        data-page="features"  onclick="showPage('features')">Features</a></li>
+        <li><a href="#interview" class="nav-link"        data-page="interview" onclick="showPage('interview')">Practice</a></li>
+        <li><a href="#contact"   class="nav-link"        data-page="contact"   onclick="showPage('contact')">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" onclick="toggleTheme()">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="btn btn-primary nav-cta" onclick="showPage('interview')">
+          <i class="fas fa-play"></i> Start Interview
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE WRAPPER ===================== -->
+  <main id="main">
+
+    <!-- ============ PAGE: HOME ============ -->
+    <section id="page-home" class="page active">
+
+      <!-- Hero -->
+      <div class="hero" id="home">
+        <div class="hero-bg-orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge animate-fade-up">
+            <i class="fas fa-sparkles"></i>
+            <span>Powered by IBM Granite AI</span>
+          </div>
+          <h1 class="hero-title animate-fade-up delay-1">
+            <span class="gradient-text">Saarthi AI</span>
+          </h1>
+          <p class="hero-subtitle animate-fade-up delay-2" id="typingTarget"></p>
+          <p class="hero-desc animate-fade-up delay-3">
+            Prepare for <strong>Technical</strong>, <strong>HR</strong> and <strong>Behavioral</strong> Interviews
+            using IBM Granite AI. Get instant feedback, personalised learning paths, and company-specific questions.
+          </p>
+          <div class="hero-buttons animate-fade-up delay-4">
+            <button class="btn btn-primary btn-lg" onclick="showPage('interview')">
+              <i class="fas fa-rocket"></i> Start Interview
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="showPage('about')">
+              <i class="fas fa-play-circle"></i> Learn More
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual animate-fade-up delay-2">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="terminal-title">saarthi-ai › interview</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <div class="terminal-line"><span class="t-prompt">$</span> <span class="t-cmd">starting session...</span></div>
+              <div class="terminal-line t-info">✦ Connected to IBM Granite Model</div>
+              <div class="terminal-line t-info">✦ Profile: Java Full Stack · Google · Hard</div>
+              <div class="terminal-line t-question" id="termQuestion"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-section" id="stats">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+              <div class="stat-value" data-count="100">0</div>
+              <div class="stat-suffix">%</div>
+              <div class="stat-label">AI Powered</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="stat-value" data-count="7">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Job Roles</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-building"></i></div>
+              <div class="stat-value" data-count="9">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Top Companies</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+              <div class="stat-value" data-count="3">0</div>
+              <div class="stat-suffix">s</div>
+              <div class="stat-label">Instant AI Feedback</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="how-section">
+        <div class="container">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Process</span>
+            <h2 class="section-title">How Saarthi AI Works</h2>
+            <p class="section-sub">Three simple steps to ace your next interview</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">01</div>
+              <div class="step-icon"><i class="fas fa-user-circle"></i></div>
+              <h3>Set Your Profile</h3>
+              <p>Enter your job role, experience, target company and upload your resume for a personalized experience.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">02</div>
+              <div class="step-icon"><i class="fas fa-comments"></i></div>
+              <h3>Practice Interview</h3>
+              <p>Answer AI-generated questions one by one. IBM Granite evaluates each answer in real time.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">03</div>
+              <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+              <h3>Get Your Report</h3>
+              <p>Receive detailed scores, strengths, improvement areas, and a personalised learning roadmap.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: ABOUT ============ -->
+    <section id="page-about" class="page">
+      <div class="about-hero">
+        <div class="container">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">About</span>
+            <h2 class="section-title">What is <span class="gradient-text">Saarthi AI</span>?</h2>
+            <p class="section-sub">An intelligent interview mentor built on IBM Granite — designed for the next generation of tech professionals.</p>
+          </div>
+          <div class="about-grid">
+            <div class="about-text animate-on-scroll">
+              <p>
+                <strong>Saarthi</strong> (सारथी) means <em>guide</em> or <em>charioteer</em> in Sanskrit — your trusted companion on the journey to landing your dream job. Powered by <strong>IBM Granite AI</strong> through <strong>watsonx.ai</strong>, Saarthi AI delivers a professional-grade, conversational interview experience from your browser.
+              </p>
+              <p>
+                Whether you're a fresher stepping into your first technical round or an experienced professional targeting FAANG and top MNCs, Saarthi AI adapts to your profile, extracts skills from your resume, and generates hyper-relevant questions matched to your target role and company culture.
+              </p>
+              <div class="about-highlights">
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Resume-aware question generation</span></div>
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Company-specific interview patterns</span></div>
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Real-time AI evaluation by IBM Granite</span></div>
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Actionable learning roadmaps</span></div>
+              </div>
+            </div>
+            <div class="about-cards animate-on-scroll">
+              <div class="mini-card">
+                <i class="fas fa-brain"></i>
+                <div>
+                  <strong>IBM Granite AI</strong>
+                  <span>Foundation model powering all evaluations</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <i class="fas fa-cloud"></i>
+                <div>
+                  <strong>watsonx.ai</strong>
+                  <span>IBM Cloud platform for reliable AI inference</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                  <strong>Privacy First</strong>
+                  <span>Your data is never stored without consent</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                  <strong>Mobile Friendly</strong>
+                  <span>Practice interviews anywhere, anytime</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="tech-section">
+        <div class="container">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Technology</span>
+            <h2 class="section-title">Built With</h2>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-pill animate-on-scroll"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="tech-pill animate-on-scroll"><i class="fab fa-css3-alt"></i> CSS3</div>
+            <div class="tech-pill animate-on-scroll"><i class="fab fa-js-square"></i> JavaScript</div>
+            <div class="tech-pill animate-on-scroll"><i class="fas fa-brain"></i> IBM Granite</div>
+            <div class="tech-pill animate-on-scroll"><i class="fas fa-cloud"></i> watsonx.ai</div>
+            <div class="tech-pill animate-on-scroll"><i class="fas fa-server"></i> IBM Cloud</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: FEATURES ============ -->
+    <section id="page-features" class="page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Features</span>
+          <h2 class="section-title">Everything You Need to <span class="gradient-text">Succeed</span></h2>
+          <p class="section-sub">A full-featured AI interview ecosystem — from preparation to final report.</p>
+        </div>
+        <div class="features-grid">
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#3b82f6">
+              <i class="fas fa-file-upload"></i>
+            </div>
+            <h3>Resume Upload</h3>
+            <p>Upload PDF or DOCX resumes. IBM Granite extracts skills, technologies, and projects to generate hyper-relevant questions.</p>
+            <div class="feature-tag">PDF · DOCX</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#8b5cf6">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3>Technical Interview</h3>
+            <p>Covers DSA, System Design, OOP, frameworks, and language-specific questions matched to your role and experience.</p>
+            <div class="feature-tag">DSA · System Design · OOP</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#06b6d4">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>HR Interview</h3>
+            <p>Practice situational questions, strengths/weaknesses, salary negotiation, and company-fit conversations.</p>
+            <div class="feature-tag">Situational · Fit · Salary</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#f59e0b">
+              <i class="fas fa-people-arrows"></i>
+            </div>
+            <h3>Behavioral Interview</h3>
+            <p>STAR-method driven questions on leadership, conflict resolution, teamwork, and adaptability for top MNCs.</p>
+            <div class="feature-tag">STAR · Leadership · Teamwork</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#10b981">
+              <i class="fas fa-building"></i>
+            </div>
+            <h3>Company-Specific Questions</h3>
+            <p>Questions tailored to Google, Microsoft, Amazon, IBM, TCS, Infosys and more — matching their known interview styles.</p>
+            <div class="feature-tag">Google · Amazon · IBM</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#ef4444">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3>AI Evaluation</h3>
+            <p>Every answer is evaluated by IBM Granite AI — highlighting missing points, providing ideal answers and key insights.</p>
+            <div class="feature-tag">IBM Granite · Instant</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#6366f1">
+              <i class="fas fa-star"></i>
+            </div>
+            <h3>Interview Score</h3>
+            <p>Get scored on Technical Knowledge, Communication, Confidence, and Problem Solving with an overall interview score.</p>
+            <div class="feature-tag">4 Dimensions · Overall</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#ec4899">
+              <i class="fas fa-map-signs"></i>
+            </div>
+            <h3>Learning Roadmap</h3>
+            <p>Personalised skill gap analysis, recommended resources, and a step-by-step roadmap to interview readiness.</p>
+            <div class="feature-tag">Roadmap · Resources</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: INTERVIEW PRACTICE ============ -->
+    <section id="page-interview" class="page">
+      <div class="container">
+        <!-- Step: Setup Form -->
+        <div id="interview-setup" class="interview-section active-section">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Practice</span>
+            <h2 class="section-title">Configure Your <span class="gradient-text">Interview</span></h2>
+            <p class="section-sub">Fill in your profile to get a personalised AI-powered interview experience.</p>
+          </div>
+          <form class="interview-form glass-card" id="interviewForm" onsubmit="startInterview(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="fullName" placeholder="Aryan Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" placeholder="aryan@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="jobRole"><i class="fas fa-briefcase"></i> Job Role</label>
+                <select id="jobRole" required>
+                  <option value="">Select Role</option>
+                  <option value="Java Full Stack Developer">Java Full Stack Developer</option>
+                  <option value="Frontend Developer">Frontend Developer</option>
+                  <option value="Backend Developer">Backend Developer</option>
+                  <option value="Python Developer">Python Developer</option>
+                  <option value="AI Engineer">AI Engineer</option>
+                  <option value="Cloud Engineer">Cloud Engineer</option>
+                  <option value="Data Analyst">Data Analyst</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="experience"><i class="fas fa-clock"></i> Experience Level</label>
+                <select id="experience" required>
+                  <option value="">Select Level</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="1 Year">1 Year</option>
+                  <option value="2 Years">2 Years</option>
+                  <option value="Experienced">Experienced (3+ Years)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="targetCompany"><i class="fas fa-building"></i> Target Company</label>
+                <select id="targetCompany" required>
+                  <option value="">Select Company</option>
+                  <option value="Google">Google</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="IBM">IBM</option>
+                  <option value="TCS">TCS</option>
+                  <option value="Infosys">Infosys</option>
+                  <option value="Accenture">Accenture</option>
+                  <option value="Cognizant">Cognizant</option>
+                  <option value="Wipro">Wipro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="interviewType"><i class="fas fa-comments"></i> Interview Type</label>
+                <select id="interviewType" required>
+                  <option value="">Select Type</option>
+                  <option value="Technical">Technical</option>
+                  <option value="HR">HR</option>
+                  <option value="Mixed">Mixed (Technical + HR + Behavioral)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="difficulty"><i class="fas fa-signal"></i> Difficulty</label>
+                <select id="difficulty" required>
+                  <option value="">Select Difficulty</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resumeUpload"><i class="fas fa-file-upload"></i> Resume (Optional)</label>
+                <div class="file-drop-zone" id="fileDropZone">
+                  <input type="file" id="resumeUpload" accept=".pdf,.docx" onchange="handleFileUpload(event)" />
+                  <div class="file-drop-content">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span id="fileLabel">Drop your PDF or DOCX here, or click to browse</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary btn-lg btn-full">
+                <i class="fas fa-rocket"></i> Generate My Interview
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step: Interview Session -->
+        <div id="interview-session" class="interview-section">
+          <div class="session-header glass-card">
+            <div class="session-info">
+              <div class="session-badge" id="sessionBadge">Technical · Google · Hard</div>
+              <div class="session-progress">
+                <span id="questionCounter">Question 1 of 10</span>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="endInterviewEarly()">
+              <i class="fas fa-times"></i> End Session
+            </button>
+          </div>
+
+          <div class="question-card glass-card animate-fade-up" id="questionCard">
+            <div class="question-meta">
+              <span class="q-type-badge" id="qTypeBadge">Technical</span>
+              <span class="q-num" id="qNum">Q1</span>
+            </div>
+            <div class="question-text" id="questionText">
+              <!-- Question rendered here -->
+            </div>
+            <div class="question-hint" id="questionHint"></div>
+          </div>
+
+          <div class="answer-section glass-card">
+            <label class="answer-label"><i class="fas fa-pen"></i> Your Answer</label>
+            <textarea id="userAnswer" rows="6" placeholder="Type your answer here... Be as detailed as possible for accurate evaluation."></textarea>
+            <div class="answer-actions">
+              <span class="word-count" id="wordCount">0 words</span>
+              <button class="btn btn-primary" id="submitAnswerBtn" onclick="submitAnswer()">
+                <i class="fas fa-paper-plane"></i> Submit Answer
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Evaluation Result -->
+          <div class="evaluation-card glass-card" id="evaluationCard" style="display:none;">
+            <div class="eval-header">
+              <i class="fas fa-robot eval-icon"></i>
+              <div>
+                <h3>IBM Granite Evaluation</h3>
+                <span class="eval-sub">AI-powered feedback for your answer</span>
+              </div>
+              <div class="eval-score-badge" id="evalScoreBadge">8/10</div>
+            </div>
+            <div class="eval-body">
+              <div class="eval-section">
+                <h4><i class="fas fa-check-double"></i> Ideal Answer</h4>
+                <div class="eval-text" id="idealAnswer"></div>
+              </div>
+              <div class="eval-section">
+                <h4><i class="fas fa-exclamation-triangle"></i> Missing Points</h4>
+                <div class="eval-text" id="missingPoints"></div>
+              </div>
+              <div class="eval-section">
+                <h4><i class="fas fa-lightbulb"></i> Learning Tips</h4>
+                <div class="eval-text" id="learningTips"></div>
+              </div>
+            </div>
+            <div class="eval-footer">
+              <button class="btn btn-primary" id="nextQuestionBtn" onclick="loadNextQuestion()">
+                <i class="fas fa-arrow-right"></i> Next Question
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading Evaluation -->
+          <div class="loading-card glass-card" id="loadingCard" style="display:none;">
+            <div class="ai-loader">
+              <div class="loader-ring"></div>
+              <div class="loader-inner"><i class="fas fa-brain"></i></div>
+            </div>
+            <p class="loading-text">IBM Granite is evaluating your answer<span class="dots">...</span></p>
+          </div>
+        </div>
+
+        <!-- Step: Final Report -->
+        <div id="interview-report" class="interview-section">
+          <div class="report-header animate-fade-up">
+            <div class="report-verdict" id="reportVerdict">
+              <i class="fas fa-trophy"></i>
+              <span>Interview Complete!</span>
+            </div>
+            <h2 id="reportTitle">Your Interview Performance Report</h2>
+            <p id="reportSubtitle">Generated by IBM Granite AI</p>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-overall glass-card animate-on-scroll">
+              <h3>Overall Score</h3>
+              <div class="score-circle" id="scoreCircle">
+                <svg viewBox="0 0 120 120">
+                  <circle class="score-bg" cx="60" cy="60" r="50" />
+                  <circle class="score-fill" id="scoreArc" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="score-text" id="overallScoreText">0%</div>
+              </div>
+              <div class="score-label" id="scoreLabelText">Calculating...</div>
+            </div>
+
+            <div class="report-dimensions glass-card animate-on-scroll">
+              <h3>Skill Dimensions</h3>
+              <div class="dimension-list" id="dimensionList">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="report-verdict-card glass-card animate-on-scroll" id="verdictCard">
+              <h3>Recommendation</h3>
+              <div class="verdict-display" id="verdictDisplay"></div>
+            </div>
+          </div>
+
+          <div class="report-details-grid">
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-thumbs-up" style="color:#10b981"></i> Strengths</h4>
+              <ul id="reportStrengths"></ul>
+            </div>
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-exclamation-circle" style="color:#f59e0b"></i> Areas to Improve</h4>
+              <ul id="reportWeaknesses"></ul>
+            </div>
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-book" style="color:#3b82f6"></i> Recommended Skills</h4>
+              <ul id="reportSkills"></ul>
+            </div>
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-road" style="color:#8b5cf6"></i> Learning Roadmap</h4>
+              <ul id="reportRoadmap"></ul>
+            </div>
+          </div>
+
+          <div class="report-resources glass-card animate-on-scroll">
+            <h3><i class="fas fa-external-link-alt"></i> Recommended Resources</h3>
+            <div class="resources-grid" id="resourcesGrid"></div>
+          </div>
+
+          <div class="report-actions animate-on-scroll">
+            <button class="btn btn-primary btn-lg" onclick="restartInterview()">
+              <i class="fas fa-redo"></i> Practice Again
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="downloadReport()">
+              <i class="fas fa-download"></i> Download Report
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ PAGE: CONTACT ============ -->
+    <section id="page-contact" class="page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Contact</span>
+          <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+          <p class="section-sub">Have questions, feedback, or collaboration ideas? We'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info animate-on-scroll">
+            <div class="contact-card">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email Us</strong>
+                <a href="mailto:hello@saarthi-ai.com">hello@saarthi-ai.com</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <i class="fab fa-github"></i>
+              <div>
+                <strong>GitHub</strong>
+                <a href="https://github.com/saarthi-ai" target="_blank">github.com/saarthi-ai</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <i class="fab fa-linkedin"></i>
+              <div>
+                <strong>LinkedIn</strong>
+                <a href="https://linkedin.com/company/saarthi-ai" target="_blank">linkedin.com/company/saarthi-ai</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Built With</strong>
+                <span>IBM Granite AI · watsonx.ai · IBM Cloud</span>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form glass-card animate-on-scroll" onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Your Name</label>
+              <input type="text" placeholder="Aryan Sharma" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Your Email</label>
+              <input type="email" placeholder="aryan@example.com" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-tag"></i> Subject</label>
+              <input type="text" placeholder="Feedback / Collaboration / Bug Report" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-comment"></i> Message</label>
+              <textarea rows="5" placeholder="Your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon"><i class="fas fa-brain"></i></div>
+          <span class="logo-text">Saarthi <span class="logo-accent">AI</span></span>
+        </div>
+        <p>Your Intelligent AI Interview Mentor — powered by IBM Granite AI and watsonx.ai.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('features')">Features</a>
+          <a href="#" onclick="showPage('interview')">Practice</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#" onclick="showPage('about')">About</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <a href="https://www.ibm.com/granite" target="_blank">IBM Granite</a>
+          <a href="https://www.ibm.com/watsonx" target="_blank">watsonx.ai</a>
+          <a href="https://cloud.ibm.com" target="_blank">IBM Cloud</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Saarthi AI. Built with ❤️ using IBM Granite AI.</span>
+      <span>IBM Granite · watsonx.ai · IBM Cloud Lite</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Config & Scripts -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
