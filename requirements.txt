@@ -1,0 +1,37 @@
+# ============================================================
+#  Saarthi AI — Python Dependencies v2.1 (Phase 2)
+#  Install: pip install -r requirements.txt
+#
+#  Phase 2 additions (all stdlib — no new pip packages):
+#    subprocess, tempfile, shutil  → safe code execution
+#    sqlite3, datetime             → schedule interview DB
+# ============================================================
+
+# ── Core web framework ─────────────────────────────────────
+flask>=3.0.0,<4.0
+flask-cors>=4.0.0
+
+# ── Environment variables ──────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── HTTP client for IBM Cloud API calls ───────────────────
+requests>=2.31.0
+
+# ── Resume parsing (PDF) ──────────────────────────────────
+pdfplumber>=0.10.0
+
+# ── PDF generation for interview report download ──────────
+reportlab>=4.0.0
+
+# ── Resume parsing (DOCX) ─────────────────────────────────
+python-docx>=1.1.0
+
+# ── Production WSGI server ────────────────────────────────
+gunicorn>=22.0.0
+
+# ── Optional: faster JSON serialisation ──────────────────
+# ujson>=5.9.0
+
+# ── Optional: better SQLite connection pooling ─────────────
+# (Use PostgreSQL in true production via psycopg2-binary)
+# psycopg2-binary>=2.9.9

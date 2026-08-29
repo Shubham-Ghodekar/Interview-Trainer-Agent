@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Saarthi AI – Your Intelligent AI Interview Mentor powered by Saarthi AI. Prepare for Technical, HR, and Behavioral interviews with real-time feedback." />
+  <meta name="keywords" content="AI Interview, Saarthi AI, Interview Prep, Technical Interview, HR Interview, Career Readiness" />
+  <meta name="author" content="Saarthi AI" />
+  <meta name="theme-color" content="#080b12" />
+  <meta property="og:title" content="Saarthi AI — Intelligent AI Interview Mentor" />
+  <meta property="og:description" content="Ace your next interview with Saarthi AI. Real-time evaluation, personalised roadmap, career readiness score." />
+  <meta property="og:type" content="website" />
+  <title>Saarthi AI — Your Intelligent AI Interview Mentor</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Live Interview Stylesheet -->
+  <link rel="stylesheet" href="live-interview.css" />
+</head>
+<body>
+
+  <!-- ===================== PAGE LOADER ===================== -->
+  <div id="pageLoader" role="status" aria-label="Loading Saarthi AI">
+    <div class="pl-logo">
+      <div class="pl-logo-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+      <div class="pl-logo-text">Saarthi <span>AI</span></div>
+    </div>
+    <div class="pl-bar-wrap"><div class="pl-bar"></div></div>
+    <div class="pl-text">Initialising AI Engine…</div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" onclick="showPage('home')">
+        <div class="logo-icon"><i class="fas fa-brain"></i></div>
+        <span class="logo-text">Saarthi <span class="logo-accent">AI</span></span>
+      </a>
+
+      <!-- Guest nav (shown when not logged in) -->
+      <ul class="nav-links" id="navLinksGuest">
+        <li><a href="#home"    class="nav-link active" data-page="home"    onclick="showPage('home')">Home</a></li>
+        <li><a href="#about"   class="nav-link"        data-page="about"   onclick="showPage('about')">About</a></li>
+        <li><a href="#contact" class="nav-link"        data-page="contact" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+
+      <!-- Auth nav (shown when logged in) -->
+      <ul class="nav-links" id="navLinksAuth" style="display:none;">
+        <li><a href="#dashboard"  class="nav-link" data-page="dashboard"  onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="#live-interview" class="nav-link" data-page="live-interview" onclick="showPage('live-interview')"><i class="fas fa-video"></i> Live Interview</a></li>
+        <li><a href="#coding-interview" class="nav-link" data-page="coding-interview" onclick="showPage('coding-interview')"><i class="fas fa-code"></i> Coding Round</a></li>
+        <li><a href="#history"    class="nav-link" data-page="history"    onclick="showPage('history')"><i class="fas fa-history"></i> History</a></li>
+        <li><a href="#leaderboard" class="nav-link" data-page="leaderboard" onclick="showPage('leaderboard')"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+        <li><a href="#contact"    class="nav-link" data-page="contact"    onclick="showPage('contact')"><i class="fas fa-envelope"></i> Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light theme" data-tooltip="Toggle Theme" onclick="toggleTheme()">
+          <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+        <!-- Guest buttons -->
+        <div id="navGuestBtns">
+          <button class="btn btn-ghost nav-cta" onclick="showPage('login')" style="margin-right:.4rem;" aria-label="Login to your account">
+            <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login
+          </button>
+          <button class="btn btn-primary nav-cta" onclick="showPage('signup')" aria-label="Create a new account">
+            <i class="fas fa-user-plus" aria-hidden="true"></i> Sign Up
+          </button>
+        </div>
+        <!-- Auth buttons -->
+        <div id="navAuthBtns" style="display:none;">
+          <span class="nav-username" id="navUsername" aria-live="polite"></span>
+          <button class="btn btn-ghost nav-cta" onclick="logoutUser()" aria-label="Logout from your account">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+          </button>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu" aria-expanded="false">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGE WRAPPER ===================== -->
+  <main id="main">
+
+    <!-- ============ PAGE: HOME ============ -->
+    <section id="page-home" class="page active">
+
+      <!-- Hero -->
+      <div class="hero" id="home">
+        <div class="hero-bg-orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge animate-fade-up">
+            <i class="fas fa-sparkles"></i>
+            <span>Powered by Saarthi AI</span>
+          </div>
+          <h1 class="hero-title animate-fade-up delay-1">
+            <span class="gradient-text">Saarthi AI</span>
+          </h1>
+          <p class="hero-subtitle animate-fade-up delay-2" id="typingTarget"></p>
+          <p class="hero-desc animate-fade-up delay-3">
+            Prepare for <strong>Technical</strong>, <strong>HR</strong> and <strong>Behavioral</strong> Interviews
+            using Saarthi AI. Get instant feedback, personalised learning paths, and company-specific questions.
+          </p>
+          <div class="hero-buttons animate-fade-up delay-4">
+            <button class="btn btn-primary btn-lg" onclick="showPage('live-interview')">
+              <i class="fas fa-video"></i> Start Live Interview
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="showPage('about')">
+              <i class="fas fa-play-circle"></i> Learn More
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual animate-fade-up delay-2">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="terminal-title">saarthi-ai › interview</span>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <div class="terminal-line"><span class="t-prompt">$</span> <span class="t-cmd">starting session...</span></div>
+              <div class="terminal-line t-info">✦ Connected to Saarthi AI</div>
+              <div class="terminal-line t-info">✦ Profile: Java Full Stack · Google · Hard</div>
+              <div class="terminal-line t-question" id="termQuestion"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-section" id="stats">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+              <div class="stat-value" data-count="100">0</div>
+              <div class="stat-suffix">%</div>
+              <div class="stat-label">AI Powered</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="stat-value" data-count="35">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Job Roles</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-building"></i></div>
+              <div class="stat-value" data-count="9">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Top Companies</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+              <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+              <div class="stat-value" data-count="3">0</div>
+              <div class="stat-suffix">s</div>
+              <div class="stat-label">Instant AI Feedback</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="how-section">
+        <div class="container">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Process</span>
+            <h2 class="section-title">How Saarthi AI Works</h2>
+            <p class="section-sub">Three simple steps to ace your next interview</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">01</div>
+              <div class="step-icon"><i class="fas fa-user-circle"></i></div>
+              <h3>Set Your Profile</h3>
+              <p>Enter your job role, experience, target company and upload your resume for a personalized experience.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">02</div>
+              <div class="step-icon"><i class="fas fa-comments"></i></div>
+              <h3>Practice Interview</h3>
+              <p>Answer AI-generated questions one by one. Saarthi AI evaluates each answer in real time.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">03</div>
+              <div class="step-icon"><i class="fas fa-chart-line"></i></div>
+              <h3>Get Your Report</h3>
+              <p>Receive detailed scores, strengths, improvement areas, and a personalised learning roadmap.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: ABOUT ============ -->
+    <section id="page-about" class="page">
+      <div class="about-hero">
+        <div class="container">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">About</span>
+            <h2 class="section-title">What is <span class="gradient-text">Saarthi AI</span>?</h2>
+            <p class="section-sub">An intelligent interview mentor built on Saarthi AI — designed for the next generation of tech professionals.</p>
+          </div>
+          <div class="about-grid">
+            <div class="about-text animate-on-scroll">
+              <p>
+                <strong>Saarthi</strong> (सारथी) means <em>guide</em> or <em>charioteer</em> in Sanskrit — your trusted companion on the journey to landing your dream job. Powered by <strong>Saarthi AI</strong> through <strong>watsonx.ai</strong>, Saarthi AI delivers a professional-grade, conversational interview experience from your browser.
+              </p>
+              <p>
+                Whether you're a fresher stepping into your first technical round or an experienced professional targeting FAANG and top MNCs, Saarthi AI adapts to your profile, extracts skills from your resume, and generates hyper-relevant questions matched to your target role and company culture.
+              </p>
+              <div class="about-highlights">
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Resume-aware question generation</span></div>
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Company-specific interview patterns</span></div>
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Real-time AI evaluation by Saarthi AI</span></div>
+                <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Actionable learning roadmaps</span></div>
+              </div>
+            </div>
+            <div class="about-cards animate-on-scroll">
+              <div class="mini-card">
+                <i class="fas fa-brain"></i>
+                <div>
+                  <strong>Saarthi AI</strong>
+                  <span>Foundation model powering all evaluations</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <i class="fas fa-cloud"></i>
+                <div>
+                  <strong>watsonx.ai</strong>
+                  <span>IBM Cloud platform for reliable AI inference</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                  <strong>Privacy First</strong>
+                  <span>Your data is never stored without consent</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                  <strong>Mobile Friendly</strong>
+                  <span>Practice interviews anywhere, anytime</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="tech-section">
+        <div class="container">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Technology</span>
+            <h2 class="section-title">Built With</h2>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-pill animate-on-scroll"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="tech-pill animate-on-scroll"><i class="fab fa-css3-alt"></i> CSS3</div>
+            <div class="tech-pill animate-on-scroll"><i class="fab fa-js-square"></i> JavaScript</div>
+            <div class="tech-pill animate-on-scroll"><i class="fas fa-brain"></i> Saarthi AI</div>
+            <div class="tech-pill animate-on-scroll"><i class="fas fa-cloud"></i> watsonx.ai</div>
+            <div class="tech-pill animate-on-scroll"><i class="fas fa-server"></i> IBM Cloud</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: FEATURES ============ -->
+    <section id="page-features" class="page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Features</span>
+          <h2 class="section-title">Everything You Need to <span class="gradient-text">Succeed</span></h2>
+          <p class="section-sub">A full-featured AI interview ecosystem — from preparation to final report.</p>
+        </div>
+        <div class="features-grid">
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#3b82f6">
+              <i class="fas fa-file-upload"></i>
+            </div>
+            <h3>Resume Upload</h3>
+            <p>Upload PDF or DOCX resumes. Saarthi AI extracts skills, technologies, and projects to generate hyper-relevant questions.</p>
+            <div class="feature-tag">PDF · DOCX</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#8b5cf6">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3>Technical Interview</h3>
+            <p>Covers DSA, System Design, OOP, frameworks, and language-specific questions matched to your role and experience.</p>
+            <div class="feature-tag">DSA · System Design · OOP</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#06b6d4">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>HR Interview</h3>
+            <p>Practice situational questions, strengths/weaknesses, salary negotiation, and company-fit conversations.</p>
+            <div class="feature-tag">Situational · Fit · Salary</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#f59e0b">
+              <i class="fas fa-people-arrows"></i>
+            </div>
+            <h3>Behavioral Interview</h3>
+            <p>STAR-method driven questions on leadership, conflict resolution, teamwork, and adaptability for top MNCs.</p>
+            <div class="feature-tag">STAR · Leadership · Teamwork</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#10b981">
+              <i class="fas fa-building"></i>
+            </div>
+            <h3>Company-Specific Questions</h3>
+            <p>Questions tailored to Google, Microsoft, Amazon, IBM, TCS, Infosys and more — matching their known interview styles.</p>
+            <div class="feature-tag">Google · Amazon · IBM</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#ef4444">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3>AI Evaluation</h3>
+            <p>Every answer is evaluated by Saarthi AI — highlighting missing points, providing ideal answers and key insights.</p>
+            <div class="feature-tag">Saarthi AI · Instant</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#6366f1">
+              <i class="fas fa-star"></i>
+            </div>
+            <h3>Interview Score</h3>
+            <p>Get scored on Technical Knowledge, Communication, Confidence, and Problem Solving with an overall interview score.</p>
+            <div class="feature-tag">4 Dimensions · Overall</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#ec4899">
+              <i class="fas fa-map-signs"></i>
+            </div>
+            <h3>Learning Roadmap</h3>
+            <p>Personalised skill gap analysis, recommended resources, and a step-by-step roadmap to interview readiness.</p>
+            <div class="feature-tag">Roadmap · Resources</div>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon-wrap" style="--clr:#ef4444">
+              <i class="fas fa-video"></i>
+            </div>
+            <h3>Live Face-to-Face Interview</h3>
+            <p>Real-time AI interview with camera + microphone. Get scored on technical depth, eye contact, confidence and voice quality.</p>
+            <div class="feature-tag">Camera · Voice · Live AI</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: INTERVIEW PRACTICE ============ -->
+    <section id="page-interview" class="page">
+      <div class="container">
+        <!-- Step: Unified Configuration Form -->
+        <div id="interview-setup" class="interview-section active-section">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Configure</span>
+            <h2 class="section-title">Configure Your <span class="gradient-text">Interview</span></h2>
+            <p class="section-sub">Set up once — then choose Text or Live AI interview. Both use the same configuration.</p>
+          </div>
+          <form class="interview-form glass-card" id="interviewForm" onsubmit="return false;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="fullName" placeholder="Aryan Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" placeholder="aryan@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="jobRole"><i class="fas fa-briefcase"></i> Job Role / Domain</label>
+                <select id="jobRole" required>
+                  <option value="">Select Role</option>
+                  <optgroup label="── Programming Languages ──">
+                    <option value="Java Developer">Java Developer</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="C Developer">C Developer</option>
+                    <option value="C++ Developer">C++ Developer</option>
+                    <option value="JavaScript Developer">JavaScript Developer</option>
+                    <option value="TypeScript Developer">TypeScript Developer</option>
+                  </optgroup>
+                  <optgroup label="── Frontend ──">
+                    <option value="Frontend Developer">Frontend Developer</option>
+                    <option value="React Developer">React Developer</option>
+                    <option value="Angular Developer">Angular Developer</option>
+                    <option value="Vue.js Developer">Vue.js Developer</option>
+                  </optgroup>
+                  <optgroup label="── Backend ──">
+                    <option value="Backend Developer">Backend Developer</option>
+                    <option value="Node.js Developer">Node.js Developer</option>
+                    <option value="Express.js Developer">Express.js Developer</option>
+                    <option value="Spring Boot Developer">Spring Boot Developer</option>
+                  </optgroup>
+                  <optgroup label="── Full Stack ──">
+                    <option value="Full Stack Developer">Full Stack Developer</option>
+                    <option value="Java Full Stack Developer">Java Full Stack Developer</option>
+                    <option value="MERN Stack Developer">MERN Stack Developer</option>
+                  </optgroup>
+                  <optgroup label="── Database & Systems ──">
+                    <option value="SQL Developer">SQL Developer</option>
+                    <option value="MongoDB Developer">MongoDB Developer</option>
+                    <option value="Database Administrator">Database Administrator</option>
+                    <option value="Operating Systems Engineer">Operating Systems Engineer</option>
+                    <option value="Computer Networks Engineer">Computer Networks Engineer</option>
+                  </optgroup>
+                  <optgroup label="── Cloud & DevOps ──">
+                    <option value="Cloud Engineer">Cloud Engineer</option>
+                    <option value="DevOps Engineer">DevOps Engineer</option>
+                    <option value="Linux System Administrator">Linux System Administrator</option>
+                    <option value="Git & GitHub Specialist">Git &amp; GitHub Specialist</option>
+                  </optgroup>
+                  <optgroup label="── AI & Data ──">
+                    <option value="AI Engineer">AI Engineer</option>
+                    <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                    <option value="Data Scientist">Data Scientist</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Generative AI Engineer">Generative AI Engineer</option>
+                    <option value="Prompt Engineer">Prompt Engineer</option>
+                  </optgroup>
+                  <optgroup label="── Specialisations ──">
+                    <option value="Cyber Security Engineer">Cyber Security Engineer</option>
+                    <option value="DSA & Competitive Programming">DSA &amp; Competitive Programming</option>
+                    <option value="System Design Engineer">System Design Engineer</option>
+                    <option value="IoT Engineer">IoT Engineer</option>
+                    <option value="Blockchain Developer">Blockchain Developer</option>
+                    <option value="Android Developer">Android Developer</option>
+                    <option value="Flutter Developer">Flutter Developer</option>
+                    <option value="Software Testing Engineer">Software Testing Engineer</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="targetCompany"><i class="fas fa-building"></i> Target Company</label>
+                <select id="targetCompany" required>
+                  <option value="">Select Company</option>
+                  <option value="Google">Google</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="IBM">IBM</option>
+                  <option value="TCS">TCS</option>
+                  <option value="Infosys">Infosys</option>
+                  <option value="Accenture">Accenture</option>
+                  <option value="Cognizant">Cognizant</option>
+                  <option value="Wipro">Wipro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="experience"><i class="fas fa-clock"></i> Experience Level</label>
+                <select id="experience" required>
+                  <option value="">Select Level</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="1 Year">1 Year</option>
+                  <option value="2 Years">2 Years</option>
+                  <option value="Experienced">Experienced (3+ Years)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="interviewType"><i class="fas fa-comments"></i> Interview Type</label>
+                <select id="interviewType" required>
+                  <option value="">Select Type</option>
+                  <option value="Technical">Technical</option>
+                  <option value="HR">HR</option>
+                  <option value="Mixed">Mixed (Technical + HR + Behavioral)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="difficulty"><i class="fas fa-signal"></i> Difficulty</label>
+                <select id="difficulty" required>
+                  <option value="">Select Difficulty</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="questionCount"><i class="fas fa-list-ol"></i> Number of Questions</label>
+                <select id="questionCount">
+                  <option value="5">5 Questions (Quick)</option>
+                  <option value="7" selected>7 Questions (Standard)</option>
+                  <option value="10">10 Questions (Full)</option>
+                  <option value="12">12 Questions (Intensive)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resumeUpload"><i class="fas fa-file-upload"></i> Resume Upload (Optional)</label>
+                <div class="file-drop-zone" id="fileDropZone">
+                  <input type="file" id="resumeUpload" accept=".pdf,.docx" onchange="handleFileUpload(event)" />
+                  <div class="file-drop-content">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span id="fileLabel">Drop your PDF or DOCX here, or click to browse</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="timerDuration"><i class="fas fa-stopwatch"></i> Question Timer (optional)</label>
+              <select id="timerDuration">
+                <option value="0">No Timer</option>
+                <option value="30">30 Seconds</option>
+                <option value="60">60 Seconds</option>
+                <option value="90">90 Seconds</option>
+                <option value="120">120 Seconds</option>
+              </select>
+            </div>
+
+            <!-- ── Launch Button ── -->
+            <div class="unified-launch-section">
+              <p class="unified-launch-label"><i class="fas fa-info-circle"></i> Redirecting to Live Interview setup…</p>
+              <div class="unified-launch-btns">
+                <button type="button" class="btn btn-live btn-lg unified-btn" id="startLiveInterviewBtn" onclick="showPage('live-interview')">
+                  <i class="fas fa-video"></i>
+                  <span class="unified-btn-main">🎥 Go to Live Interview</span>
+                  <span class="unified-btn-sub">Camera · Voice · Real-time AI</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step: Interview Session -->
+        <div id="interview-session" class="interview-section">
+          <div class="session-header glass-card">
+            <div class="session-info">
+              <div class="session-badge" id="sessionBadge">Technical · Google · Hard</div>
+              <div class="session-progress">
+                <span id="questionCounter">Question 1 of 10</span>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+              </div>
+            </div>
+            <div class="timer-wrap" id="timerWrap" style="display:none;">
+              <div class="timer-ring" id="timerRing">
+                <svg viewBox="0 0 56 56">
+                  <circle class="timer-bg-circle"   cx="28" cy="28" r="24"/>
+                  <circle class="timer-fill-circle" id="timerArc" cx="28" cy="28" r="24"/>
+                </svg>
+                <div class="timer-label" id="timerLabel">60</div>
+              </div>
+              <div class="timer-text" id="timerText">Time left</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="endInterviewEarly()">
+              <i class="fas fa-times"></i> End Session
+            </button>
+          </div>
+          <!-- Timer warning banner -->
+          <div class="timer-warning" id="timerWarning" style="display:none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Only <strong id="timerWarnSecs">10</strong> seconds remaining — wrap up your answer!</span>
+          </div>
+
+          <div class="question-card glass-card animate-fade-up" id="questionCard">
+            <div class="question-meta">
+              <span class="q-type-badge" id="qTypeBadge">Technical</span>
+              <span class="q-num" id="qNum">Q1</span>
+            </div>
+            <div class="question-text" id="questionText">
+              <!-- Question rendered here -->
+            </div>
+            <div class="question-hint" id="questionHint"></div>
+          </div>
+
+          <!-- ── Answer Mode Toggle ── -->
+          <div class="answer-mode-toggle" id="answerModeToggle">
+            <button class="mode-btn active" id="modeTextBtn" onclick="setAnswerMode('text')">
+              <i class="fas fa-keyboard"></i> Text Mode
+            </button>
+            <button class="mode-btn" id="modeVoiceBtn" onclick="setAnswerMode('voice')">
+              <i class="fas fa-microphone"></i> Voice Mode
+            </button>
+          </div>
+
+          <!-- ── TEXT ANSWER PANEL ── -->
+          <div class="answer-section glass-card" id="textAnswerPanel">
+            <label class="answer-label"><i class="fas fa-pen"></i> Your Answer</label>
+            <textarea id="userAnswer" rows="6" placeholder="Type your answer here... Be as detailed as possible for accurate evaluation."></textarea>
+            <div class="answer-actions">
+              <span class="word-count" id="wordCount">0 words</span>
+              <button class="btn btn-primary" id="submitAnswerBtn" onclick="submitAnswer()">
+                <i class="fas fa-paper-plane"></i> Submit Answer
+              </button>
+            </div>
+          </div>
+
+          <!-- ── VOICE ANSWER PANEL ── -->
+          <div class="answer-section glass-card" id="voiceAnswerPanel" style="display:none;">
+            <label class="answer-label"><i class="fas fa-microphone"></i> Voice Answer</label>
+
+            <!-- Recording controls -->
+            <div class="voice-controls" id="voiceControls">
+              <button class="btn btn-voice-start" id="startRecordBtn" onclick="startRecording()">
+                <i class="fas fa-microphone"></i> Start Recording
+              </button>
+              <button class="btn btn-voice-stop" id="stopRecordBtn" onclick="stopRecording()" style="display:none;">
+                <i class="fas fa-stop-circle"></i> Stop Recording
+              </button>
+              <div class="voice-status" id="voiceStatus">
+                <span class="voice-status-dot" id="voiceStatusDot"></span>
+                <span id="voiceStatusText">Press Start Recording to begin</span>
+              </div>
+            </div>
+
+            <!-- Live transcript display -->
+            <div class="voice-transcript-box" id="voiceTranscriptBox" style="display:none;">
+              <div class="transcript-header">
+                <i class="fas fa-closed-captioning"></i>
+                <span>Recognised Text — edit if needed</span>
+              </div>
+              <textarea id="voiceTranscript" rows="5" placeholder="Your spoken words will appear here..."></textarea>
+              <div class="answer-actions">
+                <span class="word-count" id="voiceWordCount">0 words</span>
+                <button class="btn btn-voice-clear" onclick="clearVoiceTranscript()">
+                  <i class="fas fa-eraser"></i> Clear
+                </button>
+                <button class="btn btn-primary" id="submitVoiceBtn" onclick="submitVoiceAnswer()">
+                  <i class="fas fa-paper-plane"></i> Submit Voice Answer
+                </button>
+              </div>
+            </div>
+
+            <!-- Browser not supported -->
+            <div class="voice-not-supported" id="voiceNotSupported" style="display:none;">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span>Speech recognition is not supported in this browser. Please use Chrome or Edge, or switch to Text Mode.</span>
+            </div>
+          </div>
+
+          <!-- AI Evaluation Result -->
+          <div class="evaluation-card glass-card" id="evaluationCard" style="display:none;">
+            <div class="eval-header">
+              <i class="fas fa-robot eval-icon"></i>
+              <div>
+                <h3>Saarthi AI Evaluation</h3>
+                <span class="eval-sub">AI-powered feedback for your answer</span>
+                <span class="eval-verdict" id="evalVerdictLabel" style="display:none;font-size:.8rem;font-weight:700;margin-top:2px;"></span>
+              </div>
+              <div class="eval-score-badge" id="evalScoreBadge">8/10</div>
+            </div>
+            <div class="eval-body">
+              <!-- Concept explanation (shown when score < 7 or concept not understood) -->
+              <div class="eval-section" id="conceptExplainSection" style="display:none;border-left:3px solid #3b82f6;padding-left:12px;">
+                <h4><i class="fas fa-book-open" style="color:#3b82f6"></i> Concept Explanation</h4>
+                <div class="eval-text" id="conceptExplanation"></div>
+              </div>
+              <!-- What was wrong -->
+              <div class="eval-section" id="whatWrongSection" style="display:none;">
+                <h4><i class="fas fa-times-circle" style="color:#ef4444"></i> What Was Wrong in Your Answer</h4>
+                <div class="eval-text" id="whatWasWrong"></div>
+              </div>
+              <!-- What was missing -->
+              <div class="eval-section" id="whatMissingSection" style="display:none;">
+                <h4><i class="fas fa-exclamation-triangle" style="color:#f59e0b"></i> What Was Missing</h4>
+                <div class="eval-text" id="whatWasMissing"></div>
+              </div>
+              <!-- What you should have said -->
+              <div class="eval-section" id="shouldHaveSaidSection" style="display:none;">
+                <h4><i class="fas fa-comments" style="color:#8b5cf6"></i> What You Should Have Said</h4>
+                <div class="eval-text" id="whatShouldHaveSaid"></div>
+              </div>
+              <!-- Improved sample answer -->
+              <div class="eval-section">
+                <h4><i class="fas fa-check-double"></i> Ideal / Improved Answer</h4>
+                <div class="eval-text" id="idealAnswer"></div>
+              </div>
+              <!-- How to improve -->
+              <div class="eval-section" id="howToImproveSection" style="display:none;">
+                <h4><i class="fas fa-arrow-up" style="color:#10b981"></i> How to Improve</h4>
+                <div class="eval-text" id="howToImprove"></div>
+              </div>
+              <!-- Communication feedback (only shown when relevant) -->
+              <div class="eval-section" id="commFeedbackSection" style="display:none;">
+                <h4><i class="fas fa-microphone" style="color:#06b6d4"></i> Communication Feedback</h4>
+                <div class="eval-text" id="commFeedback"></div>
+              </div>
+              <div class="eval-section">
+                <h4><i class="fas fa-exclamation-triangle"></i> Missing Points</h4>
+                <div class="eval-text" id="missingPoints"></div>
+              </div>
+              <div class="eval-section">
+                <h4><i class="fas fa-lightbulb"></i> Learning Tips</h4>
+                <div class="eval-text" id="learningTips"></div>
+              </div>
+            </div>
+            <div class="eval-footer">
+              <button class="btn btn-primary" id="nextQuestionBtn" onclick="loadNextQuestion()">
+                <i class="fas fa-arrow-right"></i> Next Question
+              </button>
+            </div>
+          </div>
+
+          <!-- Voice Scorecard -->
+          <div class="voice-scorecard glass-card" id="voiceScorecardCard" style="display:none;">
+            <div class="eval-header">
+              <i class="fas fa-microphone-alt eval-icon" style="color:#10b981"></i>
+              <div>
+                <h3>Voice Confidence Analysis</h3>
+                <span class="eval-sub">AI-powered speech evaluation by Saarthi AI</span>
+              </div>
+              <div class="eval-score-badge" id="voiceOverallBadge" style="background:rgba(16,185,129,.15);color:#10b981;">—%</div>
+            </div>
+            <div class="voice-metrics-grid" id="voiceMetricsGrid"></div>
+            <div class="eval-section" style="margin-top:1rem;">
+              <h4><i class="fas fa-lightbulb"></i> Improvement Suggestions</h4>
+              <div class="eval-text" id="voiceSuggestions"></div>
+            </div>
+          </div>
+
+          <!-- Loading Evaluation -->
+          <div class="loading-card glass-card" id="loadingCard" style="display:none;">
+            <div class="ai-loader">
+              <div class="loader-ring"></div>
+              <div class="loader-inner"><i class="fas fa-brain"></i></div>
+            </div>
+            <p class="loading-text">Saarthi AI is evaluating your answer<span class="dots">...</span></p>
+          </div>
+        </div>
+
+        <!-- Step: Final Report -->
+        <div id="interview-report" class="interview-section">
+          <div class="report-header animate-fade-up">
+            <div class="report-verdict" id="reportVerdict">
+              <i class="fas fa-trophy"></i>
+              <span>Interview Complete!</span>
+            </div>
+            <h2 id="reportTitle">Your Interview Performance Report</h2>
+            <p id="reportSubtitle">Generated by Saarthi AI</p>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-overall glass-card animate-on-scroll">
+              <h3>Overall Score</h3>
+              <div class="score-circle" id="scoreCircle">
+                <svg viewBox="0 0 120 120">
+                  <circle class="score-bg" cx="60" cy="60" r="50" />
+                  <circle class="score-fill" id="scoreArc" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="score-text" id="overallScoreText">0%</div>
+              </div>
+              <div class="score-label" id="scoreLabelText">Calculating...</div>
+            </div>
+
+            <div class="report-dimensions glass-card animate-on-scroll">
+              <h3>Skill Dimensions</h3>
+              <div class="dimension-list" id="dimensionList">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div class="report-verdict-card glass-card animate-on-scroll" id="verdictCard">
+              <h3>Recommendation</h3>
+              <div class="verdict-display" id="verdictDisplay"></div>
+            </div>
+          </div>
+
+          <div class="report-details-grid">
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-thumbs-up" style="color:#10b981"></i> Strengths</h4>
+              <ul id="reportStrengths"></ul>
+            </div>
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-exclamation-circle" style="color:#f59e0b"></i> Areas to Improve</h4>
+              <ul id="reportWeaknesses"></ul>
+            </div>
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-book" style="color:#3b82f6"></i> Recommended Skills</h4>
+              <ul id="reportSkills"></ul>
+            </div>
+            <div class="report-detail-card glass-card animate-on-scroll">
+              <h4><i class="fas fa-road" style="color:#8b5cf6"></i> Learning Roadmap</h4>
+              <ul id="reportRoadmap"></ul>
+            </div>
+          </div>
+
+          <div class="report-resources glass-card animate-on-scroll">
+            <h3><i class="fas fa-external-link-alt"></i> Recommended Resources</h3>
+            <div class="resources-grid" id="resourcesGrid"></div>
+          </div>
+
+          <!-- ── Career Readiness Score ── -->
+          <div class="readiness-section glass-card animate-on-scroll" id="readinessSection" style="display:none;">
+            <div class="readiness-header">
+              <i class="fas fa-medal readiness-icon" id="readinessIcon"></i>
+              <div>
+                <h3>Career Readiness Score</h3>
+                <div class="readiness-badge" id="readinessBadge">Calculating…</div>
+              </div>
+              <div class="readiness-score" id="readinessScore">—</div>
+            </div>
+            <div class="readiness-dims" id="readinessDims"></div>
+          </div>
+
+          <!-- ── Weak Topics Dashboard ── -->
+          <div class="weak-section animate-on-scroll" id="weakSection" style="display:none;">
+            <div class="section-header" style="margin-bottom:1.5rem;">
+              <span class="section-badge">Analytics</span>
+              <h2 class="section-title">Weak Topics <span class="gradient-text">Dashboard</span></h2>
+              <p class="section-sub">AI-powered analysis of your topic-level performance.</p>
+            </div>
+            <div class="weak-charts-row">
+              <div class="weak-chart-card glass-card animate-on-scroll">
+                <h4><i class="fas fa-chart-bar" style="color:#3b82f6"></i> Topic Performance</h4>
+                <div class="chart-wrap"><canvas id="topicBarChart"></canvas></div>
+              </div>
+              <div class="weak-chart-card glass-card animate-on-scroll">
+                <h4><i class="fas fa-chart-radar" style="color:#8b5cf6"></i> Skill Radar</h4>
+                <div class="chart-wrap"><canvas id="skillRadarChart"></canvas></div>
+              </div>
+            </div>
+            <div class="weak-topics-grid" id="weakTopicsGrid"></div>
+          </div>
+
+          <!-- ── AI Topic Suggestions ── -->
+          <div class="suggestions-section animate-on-scroll" id="suggestionsSection" style="display:none;">
+            <div class="section-header" style="margin-bottom:1.5rem;">
+              <span class="section-badge">AI Suggestions</span>
+              <h2 class="section-title">Improvement <span class="gradient-text">Plan</span></h2>
+              <p class="section-sub">Targeted actions for every weak topic.</p>
+            </div>
+            <div class="suggestions-grid" id="suggestionsGrid"></div>
+          </div>
+
+          <!-- ── Personalised AI Roadmap ── -->
+          <div class="roadmap-section animate-on-scroll" id="roadmapSection" style="display:none;">
+            <div class="section-header" style="margin-bottom:1.5rem;">
+              <span class="section-badge">Roadmap</span>
+              <h2 class="section-title">Personalised <span class="gradient-text">Learning Path</span></h2>
+              <p class="section-sub">Week-by-week plan tailored to your domain, company, and gaps.</p>
+            </div>
+            <div class="roadmap-timeline" id="roadmapTimeline"></div>
+          </div>
+
+          <div class="report-actions animate-on-scroll">
+            <button class="btn btn-primary btn-lg" onclick="restartInterview()">
+              <i class="fas fa-redo"></i> Practice Again
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="downloadReport()">
+              <i class="fas fa-download"></i> Download Report
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ PAGE: CONTACT ============ -->
+    <section id="page-contact" class="page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Contact</span>
+          <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+          <p class="section-sub">Have questions, feedback, or collaboration ideas? We'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info animate-on-scroll">
+              <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <strong>Email Us</strong>
+                  <a href="mailto:shubhamghodekar5775@gmail.com">shubhamghodekar5775@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-card">
+                <i class="fab fa-github"></i>
+                <div>
+                  <strong>GitHub</strong>
+                  <a href="https://github.com/Shubham-Ghodekar" target="_blank">github.com/Shubham-Ghodekar</a>
+                </div>
+              </div>
+              <div class="contact-card">
+                <i class="fab fa-linkedin"></i>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <a href="https://www.linkedin.com/in/shubham-ghodekar-p5775?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">linkedin.com/in/shubham-ghodekar-p5775</a>
+                </div>
+              </div>
+            <div class="contact-card">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Built With</strong>
+                <span>Saarthi AI · watsonx.ai · IBM Cloud</span>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form glass-card animate-on-scroll" onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Your Name</label>
+              <input type="text" placeholder="Aryan Sharma" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Your Email</label>
+              <input type="email" placeholder="aryan@example.com" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-tag"></i> Subject</label>
+              <input type="text" placeholder="Feedback / Collaboration / Bug Report" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-comment"></i> Message</label>
+              <textarea rows="5" placeholder="Your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: LOGIN ============ -->
+    <section id="page-login" class="page">
+      <div class="auth-wrapper">
+        <div class="auth-card glass-card animate-fade-up">
+          <div class="auth-header">
+            <div class="logo-icon"><i class="fas fa-brain"></i></div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your Saarthi AI account</p>
+          </div>
+          <div class="auth-error" id="loginError" style="display:none;"></div>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Password</label>
+              <div class="password-wrap">
+                <input type="password" id="loginPassword" placeholder="Your password" required autocomplete="current-password" />
+                <button type="button" class="pw-toggle" onclick="togglePw('loginPassword',this)"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+          </form>
+          <div class="auth-footer">
+            Don't have an account?
+            <a href="#" onclick="showPage('signup')">Create one free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: SIGNUP ============ -->
+    <section id="page-signup" class="page">
+      <div class="auth-wrapper">
+        <div class="auth-card glass-card animate-fade-up">
+          <div class="auth-header">
+            <div class="logo-icon"><i class="fas fa-brain"></i></div>
+            <h2>Create Account</h2>
+            <p>Join Saarthi AI and start practising</p>
+          </div>
+          <div class="auth-error" id="signupError" style="display:none;"></div>
+          <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Full Name</label>
+              <input type="text" id="signupFullName" placeholder="Shubham Ghodekar" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-at"></i> Nickname (unique username)</label>
+              <input type="text" id="signupNickname" placeholder="shubham123" required autocomplete="username" maxlength="20" />
+              <span class="field-hint">Letters, numbers, underscores. 3–20 chars.</span>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Password</label>
+              <div class="password-wrap">
+                <input type="password" id="signupPassword" placeholder="Min 8 chars, 1 uppercase, 1 number" required autocomplete="new-password" />
+                <button type="button" class="pw-toggle" onclick="togglePw('signupPassword',this)"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="signupConfirm" placeholder="Repeat password" required autocomplete="new-password" />
+                <button type="button" class="pw-toggle" onclick="togglePw('signupConfirm',this)"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="signupBtn">
+              <i class="fas fa-user-plus"></i> Create Account
+            </button>
+          </form>
+          <div class="auth-footer">
+            Already have an account?
+            <a href="#" onclick="showPage('login')">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: DASHBOARD ============ -->
+    <section id="page-dashboard" class="page">
+      <div class="container">
+        <div class="dashboard-header animate-fade-up">
+          <div class="dash-avatar-wrap">
+            <div class="dash-avatar" id="dashAvatar"><i class="fas fa-user"></i></div>
+            <button class="avatar-edit-btn" onclick="openEditProfile()" title="Edit profile"><i class="fas fa-pencil-alt"></i></button>
+          </div>
+          <div class="dash-info">
+            <h2 id="dashFullName">Loading…</h2>
+            <span class="dash-nick" id="dashNick">@username</span>
+            <span class="dash-email" id="dashEmail">email</span>
+            <span class="dash-since" id="dashSince"></span>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="dash-stats-grid animate-on-scroll">
+          <div class="dash-stat-card">
+            <div class="ds-icon" style="background:rgba(59,130,246,.15);color:#3b82f6"><i class="fas fa-comments"></i></div>
+            <div class="ds-val" id="statTotal">—</div>
+            <div class="ds-label">Total Interviews</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="ds-icon" style="background:rgba(139,92,246,.15);color:#8b5cf6"><i class="fas fa-star"></i></div>
+            <div class="ds-val" id="statAvg">—</div>
+            <div class="ds-label">Average Score</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="ds-icon" style="background:rgba(16,185,129,.15);color:#10b981"><i class="fas fa-trophy"></i></div>
+            <div class="ds-val" id="statBest">—</div>
+            <div class="ds-label">Highest Score</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="ds-icon" style="background:rgba(245,158,11,.15);color:#f59e0b"><i class="fas fa-fire"></i></div>
+            <div class="ds-val" id="statStreak">—</div>
+            <div class="ds-label">Interview Streak</div>
+          </div>
+        </div>
+
+        <div class="dash-actions animate-on-scroll">
+          <button class="btn btn-primary btn-lg" style="border-color:rgba(239,68,68,.35);background:linear-gradient(135deg,#b91c1c,#7c3aed);" onclick="showPage('live-interview')">
+            <i class="fas fa-video"></i> Start Live Interview
+          </button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('coding-interview')">
+            <i class="fas fa-code"></i> Coding Round
+          </button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('history')">
+            <i class="fas fa-history"></i> View History
+          </button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('leaderboard')">
+            <i class="fas fa-trophy"></i> Leaderboard
+          </button>
+        </div>
+
+        <!-- Edit Profile Modal -->
+        <div class="modal-overlay" id="editProfileModal" style="display:none;" onclick="closeEditProfile(event)">
+          <div class="modal-card glass-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+              <h3><i class="fas fa-user-edit"></i> Edit Profile</h3>
+              <button class="modal-close" onclick="closeEditProfile()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="auth-error" id="profileError" style="display:none;"></div>
+            <form id="editProfileForm" onsubmit="handleUpdateProfile(event)">
+              <div class="form-group">
+                <label><i class="fas fa-image"></i> Avatar URL (optional)</label>
+                <input type="url" id="editAvatarUrl" placeholder="https://example.com/photo.jpg" />
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="editFullName" required />
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-at"></i> Nickname</label>
+                <input type="text" id="editNickname" required maxlength="20" />
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email (read-only)</label>
+                <input type="email" id="editEmail" disabled />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="profileSaveBtn">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: HISTORY ============ -->
+    <section id="page-history" class="page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">History</span>
+          <h2 class="section-title">Interview <span class="gradient-text">History</span></h2>
+          <p class="section-sub">All your past interviews — search, filter, and download reports.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="history-filters glass-card animate-on-scroll">
+          <div class="hf-row">
+            <div class="hf-field">
+              <i class="fas fa-search"></i>
+              <input type="text" id="historySearch" placeholder="Search company, domain…" oninput="filterHistory()" />
+            </div>
+            <div class="hf-field">
+              <i class="fas fa-building"></i>
+              <select id="historyFilterCompany" onchange="filterHistory()">
+                <option value="">All Companies</option>
+              </select>
+            </div>
+            <div class="hf-field">
+              <i class="fas fa-briefcase"></i>
+              <select id="historyFilterDomain" onchange="filterHistory()">
+                <option value="">All Domains</option>
+              </select>
+            </div>
+            <div class="hf-field">
+              <i class="fas fa-signal"></i>
+              <select id="historyFilterDifficulty" onchange="filterHistory()">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="historyList" class="history-list animate-on-scroll">
+          <div class="history-empty" id="historyEmpty" style="display:none;">
+            <i class="fas fa-inbox"></i>
+            <p>No interviews yet. <a href="#" onclick="showPage('live-interview')">Start your first one!</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: LEADERBOARD ============ -->
+    <section id="page-leaderboard" class="page">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <span class="section-badge">Leaderboard</span>
+          <h2 class="section-title">Global <span class="gradient-text">Leaderboard</span></h2>
+          <p class="section-sub">Top performers ranked by average interview score.</p>
+        </div>
+        <div class="leaderboard-wrap glass-card animate-on-scroll">
+          <div class="lb-header-row">
+            <span>Rank</span>
+            <span>Nickname</span>
+            <span>Avg Score</span>
+            <span>Best Score</span>
+            <span>Interviews</span>
+          </div>
+          <div id="leaderboardRows">
+            <div class="lb-loading"><i class="fas fa-spinner fa-spin"></i> Loading…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE: LIVE INTERVIEW ============ -->
+    <section id="page-live-interview" class="page">
+
+      <!-- ── SETUP SCREEN ── -->
+      <div id="liSetupSection">
+        <div class="li-setup-wrap">
+
+          <!-- Header -->
+          <div class="li-setup-header">
+            <div class="li-badge"><span class="live-dot"></span> LIVE</div>
+            <h2>AI Face-to-Face Interview</h2>
+            <p>Camera on. Mic live. Saarthi AI asks — you answer. Get scored on technical depth, communication, eye contact and voice quality.</p>
+          </div>
+
+          <!-- English-only notice -->
+          <div class="li-lang-notice" style="display:flex;align-items:flex-start;gap:12px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:14px 18px;margin-top:18px;margin-bottom:4px;">
+            <i class="fas fa-language" style="color:#d97706;font-size:1.2rem;margin-top:2px;flex-shrink:0;"></i>
+            <div>
+              <div style="font-weight:700;color:#92400e;font-size:.92rem;margin-bottom:3px;">English-Only Interview Mode</div>
+              <div style="color:#78350f;font-size:.84rem;line-height:1.5;">Please answer all interview questions in <strong>English only</strong>. Marathi or other languages are not supported in Live Interview mode. If you speak in another language, the AI will politely remind you to switch to English.</div>
+            </div>
+          </div>
+
+          <!-- Config Banner: shown when launched from unified config page -->
+          <div class="li-config-banner glass-card" id="liConfigBanner" style="display:none;"></div>
+
+          <!-- Permission Cards -->
+          <div class="li-perm-grid">
+            <div class="li-perm-card waiting" id="liPermCamera">
+              <div class="li-perm-icon-wrap">
+                <i class="fas fa-camera li-perm-icon" id="liPermCameraIcon" data-icon="fas fa-camera"></i>
+              </div>
+              <div class="li-perm-info">
+                <div class="li-perm-name">Camera</div>
+                <div class="li-perm-desc">For face detection & eye contact analysis</div>
+              </div>
+              <span class="li-perm-status waiting" id="liPermCameraStatus">⏳ Waiting</span>
+            </div>
+            <div class="li-perm-card waiting" id="liPermMic">
+              <div class="li-perm-icon-wrap">
+                <i class="fas fa-microphone li-perm-icon" id="liPermMicIcon" data-icon="fas fa-microphone"></i>
+              </div>
+              <div class="li-perm-info">
+                <div class="li-perm-name">Microphone</div>
+                <div class="li-perm-desc">For voice answers & speech analysis</div>
+              </div>
+              <span class="li-perm-status waiting" id="liPermMicStatus">⏳ Waiting</span>
+            </div>
+          </div>
+
+          <!-- Own Setup Form (always shown when arriving directly, hidden when launched from old unified config) -->
+          <div class="glass-card" id="liOwnSetupForm" style="padding:32px;margin-top:28px;">
+            <h3 style="margin-bottom:24px;font-size:1.1rem;font-weight:700;"><i class="fas fa-sliders-h" style="color:#3b82f6;margin-right:8px;"></i>Configure Your Interview</h3>
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="liTargetCompany"><i class="fas fa-building"></i> Target Company</label>
+                <select id="liTargetCompany" required>
+                  <option value="">Select Company</option>
+                  <option value="Google">Google</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="IBM">IBM</option>
+                  <option value="TCS">TCS</option>
+                  <option value="Infosys">Infosys</option>
+                  <option value="Accenture">Accenture</option>
+                  <option value="Cognizant">Cognizant</option>
+                  <option value="Wipro">Wipro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="liExperience"><i class="fas fa-clock"></i> Experience Level</label>
+                <select id="liExperience" required>
+                  <option value="">Select Level</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="1 Year">1 Year</option>
+                  <option value="2 Years">2 Years</option>
+                  <option value="Experienced">Experienced (3+ Years)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="liJobRole"><i class="fas fa-briefcase"></i> Job Role / Domain</label>
+                <select id="liJobRole" required>
+                  <option value="">Select Role</option>
+                  <optgroup label="── Programming Languages ──">
+                    <option value="Java Developer">Java Developer</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="C Developer">C Developer</option>
+                    <option value="C++ Developer">C++ Developer</option>
+                    <option value="JavaScript Developer">JavaScript Developer</option>
+                    <option value="TypeScript Developer">TypeScript Developer</option>
+                  </optgroup>
+                  <optgroup label="── Frontend ──">
+                    <option value="Frontend Developer">Frontend Developer</option>
+                    <option value="React Developer">React Developer</option>
+                    <option value="Angular Developer">Angular Developer</option>
+                    <option value="Vue.js Developer">Vue.js Developer</option>
+                  </optgroup>
+                  <optgroup label="── Backend ──">
+                    <option value="Backend Developer">Backend Developer</option>
+                    <option value="Node.js Developer">Node.js Developer</option>
+                    <option value="Express.js Developer">Express.js Developer</option>
+                    <option value="Spring Boot Developer">Spring Boot Developer</option>
+                  </optgroup>
+                  <optgroup label="── Full Stack ──">
+                    <option value="Full Stack Developer">Full Stack Developer</option>
+                    <option value="Java Full Stack Developer">Java Full Stack Developer</option>
+                    <option value="MERN Stack Developer">MERN Stack Developer</option>
+                  </optgroup>
+                  <optgroup label="── Database & Systems ──">
+                    <option value="SQL Developer">SQL Developer</option>
+                    <option value="MongoDB Developer">MongoDB Developer</option>
+                    <option value="Database Administrator">Database Administrator</option>
+                    <option value="Operating Systems Engineer">Operating Systems Engineer</option>
+                    <option value="Computer Networks Engineer">Computer Networks Engineer</option>
+                  </optgroup>
+                  <optgroup label="── Cloud & DevOps ──">
+                    <option value="Cloud Engineer">Cloud Engineer</option>
+                    <option value="DevOps Engineer">DevOps Engineer</option>
+                    <option value="Linux System Administrator">Linux System Administrator</option>
+                    <option value="Git &amp; GitHub Specialist">Git &amp; GitHub Specialist</option>
+                  </optgroup>
+                  <optgroup label="── AI & Data ──">
+                    <option value="AI Engineer">AI Engineer</option>
+                    <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                    <option value="Data Scientist">Data Scientist</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Generative AI Engineer">Generative AI Engineer</option>
+                    <option value="Prompt Engineer">Prompt Engineer</option>
+                  </optgroup>
+                  <optgroup label="── Specialisations ──">
+                    <option value="Cyber Security Engineer">Cyber Security Engineer</option>
+                    <option value="DSA &amp; Competitive Programming">DSA &amp; Competitive Programming</option>
+                    <option value="System Design Engineer">System Design Engineer</option>
+                    <option value="IoT Engineer">IoT Engineer</option>
+                    <option value="Blockchain Developer">Blockchain Developer</option>
+                    <option value="Android Developer">Android Developer</option>
+                    <option value="Flutter Developer">Flutter Developer</option>
+                    <option value="Software Testing Engineer">Software Testing Engineer</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="liInterviewType"><i class="fas fa-comments"></i> Interview Type</label>
+                <select id="liInterviewType" required>
+                  <option value="">Select Type</option>
+                  <option value="Mixed" selected>Mixed (Technical + HR + Behavioral)</option>
+                  <option value="Technical">Technical</option>
+                  <option value="HR">HR</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="liDifficulty"><i class="fas fa-signal"></i> Difficulty</label>
+                <select id="liDifficulty" required>
+                  <option value="">Select Difficulty</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="liQuestionCount"><i class="fas fa-list-ol"></i> Number of Questions</label>
+                <select id="liQuestionCount">
+                  <option value="5">5 Questions (Quick)</option>
+                  <option value="7" selected>7 Questions (Standard)</option>
+                  <option value="10">10 Questions (Full)</option>
+                  <option value="12">12 Questions (Intensive)</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="grid-column:1/-1;">
+                <label for="liResumeUpload"><i class="fas fa-file-upload"></i> Resume Upload (Optional)</label>
+                <div class="file-drop-zone" id="liFileDropZone">
+                  <input type="file" id="liResumeUpload" accept=".pdf,.docx" onchange="liHandleResumeUpload(event)" />
+                  <div class="file-drop-content">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span id="liFileLabel">Drop your PDF or DOCX here, or click to browse</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div><!-- /liOwnSetupForm -->
+
+          <!-- Permission + Start Buttons -->
+          <div class="li-setup-actions" style="margin-top:20px;">
+            <button class="btn btn-ghost" onclick="liRequestPermissions()">
+              <i class="fas fa-shield-alt"></i> Request Permissions
+            </button>
+            <button class="btn btn-primary" id="liStartSessionBtn" onclick="liStartInterview()">
+              <i class="fas fa-video"></i> Start Live Interview
+            </button>
+          </div>
+
+          <!-- Info strip -->
+          <div class="li-info-strip">
+            <div class="li-info-item"><i class="fas fa-brain"></i><span>Saarthi AI evaluates every answer</span></div>
+            <div class="li-info-item"><i class="fas fa-eye"></i><span>Eye contact & face presence monitored</span></div>
+            <div class="li-info-item"><i class="fas fa-waveform-lines"></i><span>Voice quality analysed in real-time</span></div>
+            <div class="li-info-item"><i class="fas fa-file-alt"></i><span>Full report with PDF download</span></div>
+          </div>
+
+        </div><!-- /li-setup-wrap -->
+      </div><!-- /liSetupSection -->
+
+      <!-- ── ARENA (active interview) ── -->
+      <div id="liArena" class="li-arena">
+
+        <!-- Arena Header bar -->
+        <div class="li-arena-header">
+          <div class="li-arena-brand">
+            <i class="fas fa-brain"></i> Saarthi AI <span class="li-live-tag"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <div class="li-arena-controls">
+            <span class="li-clock" id="liClock">00:00</span>
+            <span class="li-q-counter" id="liQCounter"><strong>1</strong> / 7</span>
+            <button class="btn btn-ghost li-end-btn" onclick="liEndInterviewEarly()">
+              <i class="fas fa-stop-circle"></i> End
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Arena Layout -->
+        <div class="li-arena-body">
+
+          <!-- LEFT: Camera Panel -->
+          <div class="li-cam-panel">
+            <div class="li-cam-feed-wrap">
+              <video id="liCameraFeed" class="li-camera-feed" autoplay muted playsinline></video>
+              <canvas id="liCamCanvas" style="display:none;"></canvas>
+              <div id="liCameraOffOverlay" class="li-cam-off-overlay">
+                <i class="fas fa-video-slash"></i>
+                <span>Camera Off</span>
+              </div>
+              <!-- Live camera metrics overlay -->
+              <div class="li-cam-metrics-overlay">
+                <div class="li-cam-metric" id="liCamMetric_faceVisible">
+                  <span class="li-cam-metric-dot green"></span>
+                  <span>Face Detected</span>
+                </div>
+                <div class="li-cam-metric" id="liCamMetric_eyeContact">
+                  <span class="li-cam-metric-dot green"></span>
+                  <span>Eye Contact ✓</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Volume meter -->
+            <div class="li-volume-strip" id="liVolumeBar">
+              <span class="li-vol-label"><i class="fas fa-microphone"></i></span>
+              <div class="li-vol-segs">
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+                <span class="li-vol-seg"></span><span class="li-vol-seg"></span>
+              </div>
+            </div>
+
+            <!-- Rec indicator -->
+            <div class="li-rec-indicator" id="liRecIndicator">
+              <span class="li-rec-dot"></span> Recording
+            </div>
+          </div><!-- /li-cam-panel -->
+
+          <!-- CENTRE: AI Panel -->
+          <div class="li-ai-panel">
+
+            <!-- AI Avatar -->
+            <div class="li-ai-avatar idle" id="liAiAvatar">
+              <div class="li-ai-ring li-ai-ring-1"></div>
+              <div class="li-ai-ring li-ai-ring-2"></div>
+              <div class="li-ai-ring li-ai-ring-3"></div>
+              <div class="li-ai-face">
+                <i class="fas fa-brain"></i>
+              </div>
+            </div>
+
+            <!-- Sound wave bars -->
+            <div class="li-sound-wave" id="liSoundWave">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- AI status -->
+            <p class="li-ai-status" id="liAiStatusText">Preparing interview…</p>
+
+            <!-- Question box -->
+            <div class="li-question-box">
+              <div class="li-q-type-row">
+                <span class="li-q-type-badge" id="liQTypeBadge">Question</span>
+                <button class="li-hint-btn" onclick="liToggleHint()">
+                  <i class="fas fa-lightbulb"></i> Hint
+                </button>
+              </div>
+              <p class="li-question-text" id="liQuestionText">Loading question…</p>
+              <p class="li-hint-text" id="liHintText"></p>
+            </div>
+
+            <!-- Thinking overlay (inside AI panel) -->
+            <div class="li-thinking-overlay" id="liThinkingOverlay">
+              <div class="li-think-spinner"></div>
+              <p class="li-think-text">Processing…</p>
+            </div>
+
+            <!-- Eval score toast -->
+            <div class="li-eval-toast" id="liEvalToast">
+              <span>Score: </span><span class="li-eval-score">8/10</span>
+            </div>
+
+          </div><!-- /li-ai-panel -->
+
+          <!-- RIGHT: Answer Panel -->
+          <div class="li-answer-panel">
+
+            <!-- Transcript area -->
+            <div class="li-transcript-wrap">
+              <div class="li-transcript-header">
+                <span><i class="fas fa-microphone-alt"></i> Your Answer</span>
+                <span class="li-word-count" id="liWordCount">0 words</span>
+              </div>
+              <textarea
+                id="liTranscriptText"
+                class="li-transcript-area"
+                placeholder="Speak your answer — it will appear here automatically…"
+                rows="8"
+              ></textarea>
+              <!-- VAD capture status (shows "✔ Answer captured…" when speech is detected) -->
+              <div class="li-auto-status" id="liAutoStatus" aria-live="polite"></div>
+            </div>
+
+            <!-- Primary controls: mic + ask again + submit -->
+            <div class="li-answer-actions">
+              <button class="li-action-btn li-mic-btn" id="liMicBtn" onclick="liMicToggle()" aria-label="Toggle microphone">
+                <i class="fas fa-microphone"></i>
+              </button>
+              <button class="li-action-btn li-ask-btn" onclick="liAskAgain()" aria-label="Ask question again">
+                <i class="fas fa-redo"></i> Ask Again
+              </button>
+              <button
+                class="li-action-btn li-submit-btn"
+                id="liSubmitAnswerBtn"
+                onclick="liSubmitAnswer()"
+                disabled
+                aria-label="Submit your answer"
+              >
+                <i class="fas fa-paper-plane"></i> Submit Answer
+              </button>
+            </div>
+
+            <!-- Mentor YES / NO confirmation buttons (hidden until mentor mode active) -->
+            <div class="li-mentor-confirm-btns" id="liMentorConfirmBtns" style="display:none;" role="group" aria-label="Concept confirmation">
+              <button class="li-mentor-btn li-mentor-yes" id="liMentorYesBtn" onclick="liMentorClickYes()">
+                <i class="fas fa-check-circle"></i> Yes, I Understand
+              </button>
+              <button class="li-mentor-btn li-mentor-no" id="liMentorNoBtn" onclick="liMentorClickNo()">
+                <i class="fas fa-times-circle"></i> No, Explain Again
+              </button>
+            </div>
+
+            <!-- Mentor explanation style buttons (hidden until step 2) -->
+            <div class="li-mentor-style-btns" id="liMentorStyleBtns" style="display:none;" role="group" aria-label="Choose explanation style">
+              <button class="li-style-btn" onclick="liMentorClickStyle('example')"><i class="fas fa-lightbulb"></i> Real-World Example</button>
+              <button class="li-style-btn" onclick="liMentorClickStyle('definition')"><i class="fas fa-book"></i> Simple Definition</button>
+              <button class="li-style-btn" onclick="liMentorClickStyle('steps')"><i class="fas fa-list-ol"></i> Step-by-Step</button>
+              <button class="li-style-btn" onclick="liMentorClickStyle('code')"><i class="fas fa-code"></i> Code Example</button>
+              <button class="li-style-btn" onclick="liMentorClickStyle('analogy')"><i class="fas fa-brain"></i> Analogy</button>
+              <button class="li-style-btn" onclick="liMentorClickStyle('practical')"><i class="fas fa-wrench"></i> Practical Example</button>
+            </div>
+
+            <!-- Feature 1: Recovery Coach Panel (hidden by default) -->
+            <div id="liRecoveryCoachPanel" class="li-recovery-panel" style="display:none;"></div>
+
+            <!-- Tips strip -->
+            <div class="li-tips-strip">
+              <span><i class="fas fa-microphone-alt"></i> Speak your answer, then click <strong>Submit Answer</strong> when ready. Say <strong>"Ask Again"</strong> to replay the question.</span>
+            </div>
+
+          </div><!-- /li-answer-panel -->
+
+        </div><!-- /li-arena-body -->
+
+      </div><!-- /liArena -->
+
+      <!-- ── REPORT SCREEN ── -->
+      <div id="liReportWrap" class="li-report-wrap">
+        <div class="li-report-container">
+
+          <!-- Report Header -->
+          <div class="li-report-header">
+            <div class="li-badge" style="margin:0 auto 20px;"><span class="live-dot"></span> INTERVIEW COMPLETE</div>
+            <h2>Your Live Interview Report</h2>
+            <p>Powered by Saarthi AI — comprehensive analysis of technical, voice and body language performance.</p>
+          </div>
+
+          <!-- Readiness Banner -->
+          <div class="li-readiness-banner good" id="liReadinessBanner">
+            <div class="li-readiness-icon">✅</div>
+            <div class="li-readiness-info">
+              <div class="li-readiness-label">Interview Ready</div>
+              <div class="li-readiness-desc">Strong performance. Polish a few areas for perfection.</div>
+            </div>
+            <div class="li-readiness-score">72%</div>
+          </div>
+
+          <!-- Score Rings Grid -->
+          <div class="li-scores-grid">
+            <!-- Overall -->
+            <div class="li-score-card featured">
+              <div class="li-score-ring-wrap" id="liScoreOverall">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Overall</span>
+            </div>
+            <!-- Technical -->
+            <div class="li-score-card">
+              <div class="li-score-ring-wrap" id="liScoreTechnical">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Technical</span>
+            </div>
+            <!-- Communication -->
+            <div class="li-score-card">
+              <div class="li-score-ring-wrap" id="liScoreCommunication">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Communication</span>
+            </div>
+            <!-- Confidence -->
+            <div class="li-score-card">
+              <div class="li-score-ring-wrap" id="liScoreConfidence">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Confidence</span>
+            </div>
+            <!-- Eye Contact -->
+            <div class="li-score-card">
+              <div class="li-score-ring-wrap" id="liScoreEyeContact">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Eye Contact</span>
+            </div>
+            <!-- Voice Quality -->
+            <div class="li-score-card">
+              <div class="li-score-ring-wrap" id="liScoreVoiceQuality">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Voice Quality</span>
+            </div>
+            <!-- Body Language -->
+            <div class="li-score-card">
+              <div class="li-score-ring-wrap" id="liScoreBodyLanguage">
+                <svg viewBox="0 0 80 80" class="li-score-svg">
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-bg"/>
+                  <circle cx="40" cy="40" r="30" class="li-score-ring-fill" stroke-dasharray="188" stroke-dashoffset="188"/>
+                </svg>
+                <div class="li-score-center"><span class="li-score-num">—</span></div>
+              </div>
+              <span class="li-card-label">Body Language</span>
+            </div>
+          </div><!-- /li-scores-grid -->
+
+          <!-- Detail Cards Row -->
+          <div class="li-detail-row">
+
+            <!-- Camera Analysis -->
+            <div class="glass-card li-detail-card">
+              <h3 class="li-detail-title"><i class="fas fa-camera"></i> Camera Analysis</h3>
+              <div id="liCamStatsList" class="li-cam-stats-list"></div>
+            </div>
+
+            <!-- Voice Analysis -->
+            <div class="glass-card li-detail-card">
+              <h3 class="li-detail-title"><i class="fas fa-microphone"></i> Voice Analysis</h3>
+              <div id="liVoiceStatsList" class="li-cam-stats-list"></div>
+            </div>
+
+            <!-- Strengths & Weaknesses -->
+            <div class="glass-card li-detail-card">
+              <h3 class="li-detail-title"><i class="fas fa-chart-line"></i> Key Findings</h3>
+              <p style="font-size:.8rem;font-weight:600;color:var(--success);margin-bottom:6px;">✓ Strengths</p>
+              <ul id="liStrengthsList" class="li-finding-list strengths"></ul>
+              <p style="font-size:.8rem;font-weight:600;color:var(--danger);margin:12px 0 6px;">✗ Areas to Improve</p>
+              <ul id="liWeaknessesList" class="li-finding-list weaknesses"></ul>
+            </div>
+
+          </div><!-- /li-detail-row -->
+
+          <!-- Session Summary -->
+          <div class="glass-card" style="padding:20px 24px;margin-bottom:24px;">
+            <h3 class="li-detail-title"><i class="fas fa-info-circle"></i> Session Summary</h3>
+            <div class="li-session-summary">
+              <div class="li-sess-item">
+                <span class="li-sess-label">Duration</span>
+                <span class="li-sess-value" id="liSessionDuration">—</span>
+              </div>
+              <div class="li-sess-item">
+                <span class="li-sess-label">Questions</span>
+                <span class="li-sess-value" id="liQuestionsAnswered">—</span>
+              </div>
+              <div class="li-sess-item">
+                <span class="li-sess-label">Filler Words</span>
+                <span class="li-sess-value" id="liSessionFillers">—</span>
+              </div>
+              <div class="li-sess-item">
+                <span class="li-sess-label">Total Words</span>
+                <span class="li-sess-value" id="liSessionWords">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 4: AI Interviewer Review Section -->
+          <div id="liInterviewerReviewSection" class="glass-card li-interviewer-review" style="display:none;margin-bottom:24px;">
+            <div class="li-interviewer-review-header">
+              <i class="fas fa-user-tie" style="color:#8b5cf6;font-size:1.4rem;"></i>
+              <div>
+                <h3>What Would the Interviewer Think?</h3>
+                <p class="li-interviewer-review-sub">Simulated real-interviewer perspective — honest assessment</p>
+              </div>
+            </div>
+            <!-- Loading state -->
+            <div id="liReviewLoading" style="display:none;text-align:center;padding:24px 0;">
+              <div class="ai-loader" style="transform:scale(0.6);margin:0 auto;"><div class="loader-ring"></div><div class="loader-inner"><i class="fas fa-brain"></i></div></div>
+              <p style="color:var(--text-muted);font-size:.88rem;margin-top:8px;">Simulating interviewer perspective…</p>
+            </div>
+            <!-- Review content -->
+            <div id="liReviewContent" style="display:none;"></div>
+          </div>
+
+          <!-- Report Actions -->
+          <div class="li-report-actions">
+            <button class="btn btn-primary" onclick="liDownloadReport()">
+              <i class="fas fa-download"></i> Download Report
+            </button>
+            <button class="btn btn-ghost" onclick="initLiveInterview(); showPage('live-interview');">
+              <i class="fas fa-redo"></i> New Interview
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('dashboard')">
+              <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+          </div>
+
+        </div><!-- /li-report-container -->
+      </div><!-- /liReportWrap -->
+
+    </section><!-- /page-live-interview -->
+
+    <!-- ============ PAGE: CODING INTERVIEW ============ -->
+    <section id="page-coding-interview" class="page">
+      <div class="container">
+
+        <!-- Setup Screen -->
+        <div id="codingSetup" class="coding-section active-coding">
+          <div class="section-header animate-on-scroll">
+            <span class="section-badge">Coding Round</span>
+            <h2 class="section-title">Coding <span class="gradient-text">Interview</span></h2>
+            <p class="section-sub">AI-generated coding problems — solve in your language, get instant AI evaluation.</p>
+          </div>
+          <form class="glass-card" id="codingSetupForm" style="padding:32px;max-width:700px;margin:0 auto;" onsubmit="return false;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ciJobRole"><i class="fas fa-briefcase"></i> Job Role</label>
+                <select id="ciJobRole" required>
+                  <option value="">Select Role</option>
+                  <option value="Software Engineer">Software Engineer</option>
+                  <option value="Frontend Developer">Frontend Developer</option>
+                  <option value="Backend Developer">Backend Developer</option>
+                  <option value="Full Stack Developer">Full Stack Developer</option>
+                  <option value="Data Scientist">Data Scientist</option>
+                  <option value="DSA & Competitive Programming">DSA &amp; Competitive Programming</option>
+                  <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                  <option value="Java Developer">Java Developer</option>
+                  <option value="Python Developer">Python Developer</option>
+                  <option value="AI Engineer">AI Engineer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ciCompany"><i class="fas fa-building"></i> Target Company</label>
+                <select id="ciCompany" required>
+                  <option value="">Select Company</option>
+                  <option value="Google">Google</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="IBM">IBM</option>
+                  <option value="TCS">TCS</option>
+                  <option value="Infosys">Infosys</option>
+                  <option value="Accenture">Accenture</option>
+                  <option value="Cognizant">Cognizant</option>
+                  <option value="Wipro">Wipro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ciExperience"><i class="fas fa-clock"></i> Experience Level</label>
+                <select id="ciExperience" required>
+                  <option value="">Select Level</option>
+                  <option value="Fresher">Fresher</option>
+                  <option value="1 Year">1 Year</option>
+                  <option value="2 Years">2 Years</option>
+                  <option value="Experienced">Experienced (3+ Years)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ciDifficulty"><i class="fas fa-signal"></i> Difficulty</label>
+                <select id="ciDifficulty" required>
+                  <option value="">Select Difficulty</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ciLanguage"><i class="fas fa-code"></i> Programming Language</label>
+                <select id="ciLanguage" required>
+                  <option value="Python">Python</option>
+                  <option value="Java">Java</option>
+                  <option value="C++">C++</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="C">C</option>
+                  <option value="TypeScript">TypeScript</option>
+                  <option value="Go">Go</option>
+                  <option value="Rust">Rust</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ciCount"><i class="fas fa-list-ol"></i> Number of Questions</label>
+                <select id="ciCount">
+                  <option value="1">1 Question (Quick)</option>
+                  <option value="2">2 Questions</option>
+                  <option value="3" selected>3 Questions (Standard)</option>
+                  <option value="5">5 Questions (Full Round)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" onclick="startCodingInterview()">
+              <i class="fas fa-code"></i> Start Coding Round
+            </button>
+          </form>
+        </div>
+
+        <!-- Coding Session -->
+        <div id="codingSession" class="coding-section" style="display:none;">
+          <div class="coding-arena">
+            <!-- Header -->
+            <div class="coding-header glass-card">
+              <div class="coding-header-left">
+                <span class="coding-q-counter" id="ciQCounter">Q 1 / 3</span>
+                <span class="coding-lang-badge" id="ciLangBadge">Python</span>
+              </div>
+              <div class="coding-header-right">
+                <button class="btn btn-ghost btn-sm" onclick="endCodingInterview()">
+                  <i class="fas fa-stop-circle"></i> End
+                </button>
+              </div>
+            </div>
+
+            <div class="coding-body">
+              <!-- Problem Panel -->
+              <div class="coding-problem-panel glass-card">
+                <div class="coding-prob-header">
+                  <span class="coding-prob-title" id="ciProbTitle">Loading…</span>
+                  <span class="coding-diff-badge" id="ciDiffBadge">Medium</span>
+                </div>
+                <div class="coding-prob-desc" id="ciProbDesc"></div>
+                <div class="coding-prob-examples" id="ciProbExamples"></div>
+                <div class="coding-prob-constraints" id="ciProbConstraints"></div>
+                <!-- Hints toggle -->
+                <div style="margin-top:12px;">
+                  <button class="btn btn-ghost btn-sm" onclick="toggleCodingHint()" id="ciHintToggleBtn">
+                    <i class="fas fa-lightbulb"></i> Show Hint
+                  </button>
+                  <div id="ciHintPanel" style="display:none;margin-top:8px;padding:10px;background:rgba(245,158,11,.08);border-left:3px solid #f59e0b;border-radius:6px;font-size:.85rem;"></div>
+                </div>
+              </div>
+
+              <!-- Code Editor Panel -->
+              <div class="coding-editor-panel glass-card">
+                <div class="coding-editor-header">
+                  <span><i class="fas fa-code"></i> Code Editor</span>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn btn-ghost btn-sm" id="ciRunBtn" onclick="runCode()"><i class="fas fa-play"></i> Run</button>
+                    <button class="btn btn-primary btn-sm" id="ciSubmitBtn" onclick="submitCode()"><i class="fas fa-paper-plane"></i> Submit</button>
+                  </div>
+                </div>
+                <textarea
+                  id="ciCodeEditor"
+                  class="coding-editor-textarea"
+                  placeholder="Write your solution here…"
+                  spellcheck="false"
+                ></textarea>
+                <!-- Output panel -->
+                <div class="coding-output-panel" id="ciOutputPanel" style="display:none;">
+                  <div class="coding-output-header">
+                    <span><i class="fas fa-terminal"></i> Output</span>
+                    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ciOutputPanel').style.display='none'">✕</button>
+                  </div>
+                  <pre id="ciOutputText" class="coding-output-text"></pre>
+                </div>
+                <!-- Test input -->
+                <div style="margin-top:10px;">
+                  <label style="font-size:.8rem;color:var(--text-muted);display:block;margin-bottom:4px;"><i class="fas fa-keyboard"></i> Test Input (optional)</label>
+                  <textarea id="ciTestInput" rows="2" style="width:100%;font-family:'JetBrains Mono',monospace;font-size:.8rem;background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-radius:6px;padding:8px;color:var(--text-primary);resize:vertical;" placeholder="e.g. [2,7,11,15]\n9"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Evaluation Result -->
+            <div id="ciEvalResult" class="glass-card coding-eval-result" style="display:none;">
+              <div class="coding-eval-header">
+                <i class="fas fa-robot" style="color:#3b82f6;font-size:1.3rem;"></i>
+                <div>
+                  <h3>AI Code Evaluation</h3>
+                  <span style="font-size:.82rem;color:var(--text-muted);">Saarthi AI analysis</span>
+                </div>
+                <div class="coding-eval-score" id="ciEvalScore">—/10</div>
+              </div>
+              <div class="coding-eval-body" id="ciEvalBody"></div>
+              <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" id="ciExplainBtn" onclick="explainCodeMistake()">
+                  <i class="fas fa-volume-up"></i> Explain My Mistakes
+                </button>
+                <button class="btn btn-primary btn-sm" id="ciNextBtn" onclick="nextCodingQuestion()" style="display:none;">
+                  <i class="fas fa-arrow-right"></i> Next Question
+                </button>
+                <button class="btn btn-primary btn-sm" id="ciFinishCodingBtn" onclick="finishCodingInterview()" style="display:none;">
+                  <i class="fas fa-flag-checkered"></i> Finish &amp; View Report
+                </button>
+              </div>
+              <!-- Explain My Mistakes panel — shown after clicking Explain -->
+              <div id="ciExplainPanel" class="glass-card" style="display:none;margin-top:16px;padding:16px;border-left:3px solid #8b5cf6;"></div>
+            </div>
+
+            <!-- Loading state -->
+            <div id="ciLoadingCard" class="glass-card" style="display:none;text-align:center;padding:32px;">
+              <div class="ai-loader" style="transform:scale(0.7);margin:0 auto;"><div class="loader-ring"></div><div class="loader-inner"><i class="fas fa-brain"></i></div></div>
+              <p style="margin-top:12px;color:var(--text-muted);" id="ciLoadingText">Generating questions…</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coding Report -->
+        <div id="codingReport" class="coding-section" style="display:none;">
+          <div class="section-header" style="margin-bottom:24px;">
+            <span class="section-badge">Coding Report</span>
+            <h2 class="section-title">Coding Round <span class="gradient-text">Results</span></h2>
+          </div>
+          <div class="glass-card" id="codingReportContent" style="padding:32px;"></div>
+          <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="ciDownloadPDFBtn" onclick="downloadCodingReport()">
+              <i class="fas fa-file-pdf"></i> Download PDF
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('coding-interview')">
+              <i class="fas fa-redo"></i> New Coding Round
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('live-interview')">
+              <i class="fas fa-video"></i> Live Interview
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('dashboard')">
+              <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- /page-coding-interview -->
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon"><i class="fas fa-brain"></i></div>
+          <span class="logo-text">Saarthi <span class="logo-accent">AI</span></span>
+        </div>
+        <p>Your Intelligent AI Interview Mentor — powered by Saarthi AI and watsonx.ai.</p>
+        <div class="footer-social">
+          <a href="https://github.com/Shubham-Ghodekar" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/shubham-ghodekar-p5775?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:shubhamghodekar5775@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('features')">Features</a>
+          <a href="#" onclick="showPage('live-interview')">Live Interview</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#" onclick="showPage('about')">About</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <a href="https://www.ibm.com/granite" target="_blank">IBM Granite</a>
+          <a href="https://www.ibm.com/watsonx" target="_blank">watsonx.ai</a>
+          <a href="https://cloud.ibm.com" target="_blank">IBM Cloud</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Saarthi AI. Built with ❤️ using Saarthi AI.</span>
+      <span>Saarthi AI · watsonx.ai · IBM Cloud Lite</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" role="alert" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Config & Scripts -->
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script src="live-interview.js"></script>
+</body>
+</html>
+
+
+
+
+
+
